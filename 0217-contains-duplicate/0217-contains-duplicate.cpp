@@ -2,17 +2,17 @@ class Solution {
 public:
     bool containsDuplicate(vector<int>& nums) {
         
-        unordered_map<int, int> mp;
+        unordered_set<int> s;
 
         for(int i=0; i<nums.size(); i++){
-            mp[nums[i]]++;
+
+            if(s.contains(nums[i])){
+                return true;
+            }
+            else{
+                s.insert(nums[i]);
+            }
         }
-
-        for(auto it: mp){
-
-            if(it.second >= 2)return true;
-        }
-
-       return false;
+        return false;
     }
 };
