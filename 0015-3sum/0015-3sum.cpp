@@ -8,7 +8,6 @@ public:
 
         for(int i=0; i<nums.size()-2; i++){
 
-            if(nums[i]>0) break;
 
             int left = i+1;
             int right = nums.size()-1;
