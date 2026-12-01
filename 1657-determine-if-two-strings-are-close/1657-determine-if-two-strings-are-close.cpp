@@ -2,33 +2,34 @@ class Solution {
 public:
     bool closeStrings(string word1, string word2) {
         
-        if(word1.size() != word2.size())return false;
+        if(word1.length() != word2.length())return false;
+      
+         int freq1[26] = {0};
+         int freq2[26] = {0};
 
-        int arr1[26];
-        int arr2[26];
+         for(int i=0; i<word1.size(); i++){
 
-        for(int i=0; i< word1.size(); i++){
+            freq1[word1[i] - 'a']++;
+            freq2[word2[i] - 'a']++;
+         }
 
-            arr1[word1[i]- 'a']++;
-            arr2[word2[i]- 'a']++;
-        }
+         for(int i=0; i<26; i++){
+            if((freq1[i]==0) != (freq2[i]==0)){
+                return false;
+            }
+         }
 
-        // check for unique char
+       sort(freq1 , freq1 + 26);
+       sort(freq2 , freq2 + 26);
 
-        for(int i=0; i<26; i++){
-
-            if((arr1[i]==0 && arr2[i] != 0) ||(arr2[i]==0 && arr1[i] != 0)) return false;
-        }
-
-        // check for unique freq
-
-        sort(arr1, arr1+26);
-        sort(arr2, arr2+26);
 
        for(int i=0; i<26; i++){
-         if(arr1[i] != arr2[i])return false;
-        
+         if(freq1[i] != freq2[i]){
+            return false;
+         }
        }
-        return true;
+
+
+    return true;
     }
 };
